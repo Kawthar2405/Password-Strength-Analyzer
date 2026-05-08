@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Security Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* QUIZ PAGE SPECIFIC STYLES */
+        .quiz-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .quiz-progress {
+            height: 8px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .quiz-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            transition: width 0.5s;
+        }
+        
+        .quiz-question {
+            font-size: 1.4rem;
+            margin: 30px 0;
+            color: #2c3e50;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .quiz-option {
+            padding: 20px;
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .quiz-option:hover {
+            border-color: #3498db;
+            background: #e8f4fc;
+            transform: translateY(-3px);
+        }
+        
+        .quiz-option.selected {
+            border-color: #3498db;
+            background: #e8f4fc;
+        }
+        
+        .quiz-option.correct {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+        
+        .quiz-option.wrong {
+            border-color: #e74c3c;
+            background: #fadbd8;
+        }
+        
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .quiz-feedback {
+            padding: 25px;
+            background: #e8f4fc;
+            border-radius: 12px;
+            margin: 30px 0;
+            border-left: 5px solid #3498db;
+            text-align: left;
+            display: none;
+        }
+        
+        .quiz-feedback.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .quiz-btn {
+            padding: 15px 30px;
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .quiz-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .quiz-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .quiz-btn.next {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+        }
+        
+        .quiz-btn.finish {
+            background: linear-gradient(to right, #9b59b6, #8e44ad);
+        }
+        
+        .quiz-result {
+            display: none;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .quiz-result.show {
+            display: block;
+        }
+        
+        .score-display {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+        
+        .score-message {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .result-btn {
+            padding: 18px 40px;
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .result-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .quiz-instructions {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Password Security Awareness Quiz</h1>
+            </div>
+            <p class="subtitle">Test your knowledge before analyzing passwords</p>
+        </header>
+
+        <!-- QUIZ CONTAINER -->
+        <div class="quiz-container">
+            <div class="quiz-instructions">
+                <h3><i class="fas fa-info-circle"></i> Instructions</h3>
+                <p>Answer the questions about password security. After completing the quiz, you'll receive a score and can proceed to analyze your passwords.</p>
+            </div>
+            
+            <!-- PROGRESS BAR -->
+            <div class="quiz-progress">
+                <div class="quiz-progress-bar" id="progressBar"></div>
+            </div>
+            
+            <!-- QUIZ CONTENT -->
+            <div id="quizContent">
+                <!-- Questions will be inserted here by JavaScript -->
+            </div>
+            
+            <!-- FEEDBACK -->
+            <div class="quiz-feedback" id="quizFeedback">
+                <h4><i class="fas fa-lightbulb"></i> Explanation</h4>
+                <p id="feedbackText">Select an answer to see explanation</p>
+            </div>
+            
+            <!-- NAVIGATION -->
+            <div class="quiz-navigation">
+                <button class="quiz-btn" id="prevBtn" disabled>
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="quiz-btn next" id="nextBtn">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            
+            <!-- RESULTS SCREEN -->
+            <div class="quiz-result" id="quizResult">
+                <h2><i class="fas fa-trophy"></i> Quiz Completed!</h2>
+                <div class="score-display" id="finalScore">0/5</div>
+                <div class="score-message" id="scoreMessage"></div>
+                
+                <div class="result-breakdown" id="resultBreakdown">
+                    <!-- Results will be inserted here -->
+                </div>
+                
+                <button class="result-btn" id="proceedBtn">
+                    <i class="fas fa-key"></i> Proceed to Password Analyzer
+                </button>
+                
+                <p style="margin-top: 30px; color: #7f8c8d;">
+                    <i class="fas fa-info-circle"></i> Now test what you've learned with real passwords!
+                </p>
+                  <!-- AWARENESS STATISTICS -->
+                  <div id="awarenessStats" class="awareness-stats-container" style="margin-top: 30px;"></div>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="tech-info">
+                    Password Security Awareness Quiz 
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Password Strength Analyzer | Cybersecurity Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Password Strength Analyzer</h1>
+            </div>
+            <p class="subtitle">Advanced Cybersecurity Awareness Tool</p>
+            
+            <!-- BIG QUIZ BUTTON -->
+            <div class="quiz-header-button">
+                <a href="quiz.html" class="quiz-main-btn">
+                    <i class="fas fa-question-circle"></i> 
+                    <span class="btn-text">Test Your Knowledge First</span>
+                    <small class="btn-subtext">Take our 10 questions security quiz</small>
+                </a>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- ANALYSIS CARD -->
+            <section class="card analysis-card">
+                <h2><i class="fas fa-search"></i> Analyze Your Password</h2>
+                <p class="description">Enter a password below to check its strength. <strong>🔒 No data is stored or sent anywhere - 100% client-side!</strong></p>
+                
+                <!-- Password Input -->
+                <div class="input-section">
+                    <div class="input-group">
+                        <input type="text" id="passwordInput" 
+                               placeholder="Type or paste your password here..."
+                               autocomplete="off">
+                    </div>
+                    <p class="privacy-note">
+                        <i class="fas fa-lock"></i> 100% secure - analysis happens in your browser only
+                    </p>
+                </div>
+                
+                <!-- Strength Meter -->
+                <div class="strength-section">
+                    <div class="strength-header">
+                        <h3>Strength Analysis</h3>
+                        <span id="scoreDisplay" class="score">0/100</span>
+                    </div>
+                    <div class="strength-meter">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div class="strength-label" id="strengthLabel">Very Weak</div>
+                    
+                    <!-- Entropy Display -->
+                    <div class="entropy-display">
+                        <span class="entropy-label">🔐 Entropy (Randomness):</span>
+                        <span id="entropyValue" class="entropy-value">-- bits</span>
+                    </div>
+                    <div class="entropy-info">
+                        <small>🔍 Higher entropy = harder to crack | 80+ bits = excellent</small>
+                    </div>
+                </div>
+                
+                <!-- Feedback -->
+                <div class="feedback-section">
+                    <h3><i class="fas fa-comment-dots"></i> Feedback & Tips</h3>
+                    <ul class="tips-list" id="tipsList">
+                        <li class="empty-message">🔐 Enter a password to see personalized tips</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- EDUCATIONAL CARD -->
+            <section class="card education-card">
+                <h2><i class="fas fa-graduation-cap"></i> Password Best Practices</h2>
+                
+                <div class="tips-grid">
+                    <div class="tip">
+                        <div class="tip-icon">📏</div>
+                        <h4>Length is Key</h4>
+                        <p>Use at least <strong>12 characters</strong>. Each extra character makes passwords exponentially harder to crack.</p>
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-icon">🎨</div>
+                        <h4>Mix It Up</h4>
+                        <p>Combine uppercase, lowercase, numbers, and symbols. Avoid predictable substitutions like '@' for 'a'.</p>
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-icon">🚫</div>
+                        <h4>Avoid Personal Info</h4>
+                        <p>Never use names, birthdays, pet names, or common words. These are easily guessed by attackers.</p>
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-icon">🔑</div>
+                        <h4>Use a Password Manager</h4>
+                        <p>Tools like Bitwarden or KeePass can generate and store strong, unique passwords for each account.</p>
+                    </div>
+                </div>
+
+                <!-- SECURITY STATISTICS -->
+                <div class="security-stats">
+                    <h3><i class="fas fa-chart-bar"></i> Password Security Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <div class="stat-number">81%</div>
+                            <div class="stat-desc">of hacking-related breaches use stolen or weak passwords</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">23M</div>
+                            <div class="stat-desc">accounts use "123456" as password</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">65%</div>
+                            <div class="stat-desc">of people reuse passwords across multiple sites</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">< 1s</div>
+                            <div class="stat-desc">to crack an 8-character password with brute force</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BREACH SIMULATOR -->
+                <div class="breach-simulator">
+                    <h3><i class="fas fa-user-secret"></i> Password Hacking Simulator</h3>
+                    <p>See how long it takes to crack different passwords:</p>
+                    
+                    <div class="simulation-results">
+                        <div class="crack-time" data-password="123456">
+                            <span class="password-example">"123456"</span>
+                            <span class="time-result">Instantly</span>
+                            <div class="time-bar" style="width: 100%"></div>
+                        </div>
+                        <div class="crack-time" data-password="password123">
+                            <span class="password-example">"password123"</span>
+                            <span class="time-result">2 seconds</span>
+                            <div class="time-bar" style="width: 80%"></div>
+                        </div>
+                        <div class="crack-time" data-password="Password!2024">
+                            <span class="password-example">"Password!2024"</span>
+                            <span class="time-result">3 months</span>
+                            <div class="time-bar" style="width: 40%"></div>
+                        </div>
+                        <div class="crack-time" data-password="Tr0ub4dor&3">
+                            <span class="password-example">"Tr0ub4dor&3"</span>
+                            <span class="time-result">3 years</span>
+                            <div class="time-bar" style="width: 20%"></div>
+                        </div>
+                        <div class="crack-time" data-password="BlueCoffeeTable@2024">
+                            <span class="password-example">"BlueCoffeeTable@2024"</span>
+                            <span class="time-result">Centuries</span>
+                            <div class="time-bar" style="width: 5%"></div>
+                        </div>
+                    </div>
+                    <p class="simulator-note"><strong>Lesson:</strong> Longer passwords with variety are exponentially harder to crack!</p>
+                </div>
+
+                <!-- SMART PASSWORD GENERATOR -->
+                <div class="smart-generator">
+                    <h3><i class="fas fa-lightbulb"></i> Smart Password Suggestions</h3>
+                    <p class="description">Want a strong password that's easy to remember? Try these:</p>
+                    
+                    <div class="suggestion-buttons">
+                        <button class="suggestion-btn" id="memorableBtn">
+                            <i class="fas fa-brain"></i>
+                            <div class="btn-content">
+                                <div class="btn-main">💡 NEED PASSWORD IDEAS?</div>
+                                <div class="btn-sub">Click for Smart Suggestions</div>
+                            </div>
+                        </button>
+                        <button class="suggestion-btn" id="improveBtn">
+                            <i class="fas fa-bolt"></i>
+                            <div class="btn-content">
+                                <div class="btn-main">⚡ BOOST MY PASSWORD</div>
+                                <div class="btn-sub">Strengthen Your Current One</div>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="suggestions-display">
+                        <div class="suggestion-example">
+                            <h4>Examples of strong, memorable passwords:</h4>
+                            <ul class="example-list">
+                                <li><code>HappyDragon2024!</code> - Easy to remember, very strong</li>
+                                <li><code>Sunshine@Beach99</code> - Memorable phrase with symbols</li>
+                                <li><code>1qaz2wsx3edc!@#</code> - Keyboard pattern you can learn</li>
+                                <li><code>Blue_Sky_Gold42</code> - Passphrase with separators</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="user-suggestion">
+                            <h4>Your suggested password:</h4>
+                            <div class="suggested-password" id="suggestedPassword">
+                                Click buttons above for suggestions
+                            </div>
+                            <button class="use-btn" id="useSuggestionBtn">
+                                <i class="fas fa-check"></i> Use This Password
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- REVIEW SECTION - Redirect to Google Form (BARU) -->
+            <!-- ============================================ -->
+            <section class="card review-section">
+                <div class="review-container">
+                    <div class="review-icon">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Enjoyed using this tool?</h3>
+                    <p>Your feedback helps improve this project for FYP 2 evaluation.</p>
+                    
+                    <!-- GANTI LINK GOOGLE FORM KAT SINI -->
+                    <a href="https://forms.gle/9zvpD3Hx7NnWGWgFA" target="_blank" class="review-btn">
+                        <i class="fas fa-pen"></i> Leave a Review
+                        <span>→</span>
+                    </a>
+                    
+                    <p class="review-note">
+                        <i class="fas fa-external-link-alt"></i> You will be redirected to Google Forms
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="tech-info">
+                    🔐 Built with HTML5, CSS3, and Vanilla JavaScript | Client-side processing | No data collection
+                </p>
+                <p class="tech-info">
+                    📊 FYP 2 - Advanced Password Strength Analysis with Entropy & Pattern Detection
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
